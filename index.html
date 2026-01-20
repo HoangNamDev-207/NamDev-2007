@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Hoàng Nam - NamDev</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        #vanta-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 6px solid #50fa7b;
+            box-shadow: 0 0 50px rgba(80, 250, 123, 0.9);
+            transition: all 0.6s;
+            object-fit: cover; /* Fit đẹp, cắt excess nếu cần */
+        }
+
+        .avatar:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        h1 {
+            font-size: 48px;
+            background: linear-gradient(to right, #50fa7b, #8be9fd, #ff79c6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0 10px;
+        }
+
+        .title {
+            font-size: 24px;
+            color: #ffb86c;
+            margin-bottom: 30px;
+        }
+
+        .code-wrapper {
+            width: 100%;
+            max-width: 900px;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 40px rgba(80, 250, 123, 0.5);
+        }
+
+        #typed-code {
+            font-size: 18px;
+            text-align: left;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        button.run-btn {
+            padding: 16px 40px;
+            background: linear-gradient(to right, #50fa7b, #8be9fd);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(80, 250, 123, 0.7);
+            transition: all 0.4s;
+        }
+
+        button.run-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 60px rgba(80, 250, 123, 1);
+        }
+
+        .output {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 900px;
+            font-size: 20px;
+            color: #50fa7b;
+            box-shadow: 0 0 30px rgba(80, 250, 123, 0.4);
+            text-align: left;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 50px;
+        }
+
+        .skill-item {
+            background: rgba(30, 30, 30, 0.6);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(80, 250, 123, 0.3);
+        }
+
+        .skill-bar {
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(to right, #50fa7b, #8be9fd);
+            width: 0;
+            animation: fillBar 2s ease forwards;
+        }
+
+        @keyframes fillBar {
+            to { width: inherit; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 36px; }
+            .title { font-size: 20px; }
+            section { padding: 60px 15px; }
+            .avatar { width: 120px; height: 120px; }
+            #typed-code { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="vanta-bg"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" data-aos="fade-down">
+        <div class="container">
+            <img src="https://i.imgur.com/l2DpC57.jpeg" alt="Avatar" class="avatar"> <!-- Avatar purple aesthetic tạm, thay bằng link imgur của bro để chuẩn 100% -->
+            <h1>Nguyễn Hoàng Nam</h1>
+            <div class="title">NamDev • Python Developer | Student | Gamer</div>
+
+            <div class="code-wrapper">
+                <pre><code id="typed-code" class="language-python"></code></pre>
+            </div>
+
+            <button class="run-btn" onclick="runCode()">▶ Run code</button>
+            <div class="output" id="output"></div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section data-aos="fade-up">
+        <h2 style="font-size:40px; margin-bottom:50px;">Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <h3>Python</h3>
+                <div class="skill-bar"><div class="skill-fill" style="width:90%;"></div></div>
+            </div>
+            <div class="skill-item">
+                <h3>JavaScript</h3>
+                <div class="skill-bar"><div class="skill-fill" style="width:75%;"></div></div>
+            </div>
+            <div class="skill-item">
+                <h3>Flutter</h3>
+                <div class="skill-bar"><div class="skill-fill" style="width:60%;"></div></div>
+            </div>
+            <div class="skill-item">
+                <h3>Golang</h3>
+                <div class="skill-bar"><div class="skill-fill" style="width:50%;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Vanta background
+        VANTA.NET({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x50fa7b,
+            backgroundColor: 0x0a0a0a,
+            points: 15,
+            maxDistance: 25,
+            spacing: 18
+        });
+
+        // AOS init
+        AOS.init({ duration: 1200 });
+
+        // Typing
+        const codeString = `class Developer:
+    def __init__(self):
+        self.username   = "NamDev"
+        self.name       = "Nguyễn Hoàng Nam (Nhn)"
+        self.location   = "Nghe An City 🏙"
+        self.pronouns   = "Anh / Em 👦"
+        self.languages  = ["Python", "JavaScript", "HTML", "CSS" "C++" "PHP" "Và Một Thứ Khác"]
+        self.hobbies    = ["Coding 💻", "Listening 🎧", "Gaming 🎮"]
+        self.learning   = ["Flutter", "Golang", "English"]
+
+    def say_hi(self):
+        print("Hello World! 👋")
+        print("Thanks for visiting my profile! ❤ 
+My Zalo : 0799911876")`;
+
+        new Typed('#typed-code', {
+            strings: [codeString],
+            typeSpeed: 30,
+            showCursor: true,
+            cursorChar: '_'
+        });
+
+        // Run code + confetti
+        function runCode() {
+            document.getElementById('output').innerHTML = `
+                <span style="color:#ff79c6;">></span> Hello World! 👋<br>
+                <span style="color:#ff79c6;">></span> Thanks for visiting my profile! ❤️
+            `;
+            confetti({
+                particleCount: 300,
+                spread: 100,
+                origin: { y: 0.5 },
+                colors: ['#50fa7b', '#8be9fd', '#ff79c6']
+            });
+        }
+    </script>
+</body>
+</html>
